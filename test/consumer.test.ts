@@ -97,11 +97,22 @@ const unchangedByFix = [
 describe("vp lint --fix on the autofix fixture", () => {
   const source = fileURLToPath(new URL("fixtures/autofix/", import.meta.url));
   const target = mkdtempSync(fileURLToPath(new URL("fixtures/.autofix-", import.meta.url)));
-  cpSync(source, target, { recursive: true });
-  spawnSync(vp, ["lint", "--fix"], { cwd: target, encoding: "utf8" });
 
   afterAll(() => {
     rmSync(target, { force: true, recursive: true });
+  });
+
+  cpSync(source, target, { recursive: true });
+  const result = spawnSync(vp, ["lint", "--fix", "-f", "json"], { cwd: target, encoding: "utf8" });
+
+  test("lints the copy", () => {
+    const report: { diagnostics: Array<Diagnostic> } = JSON.parse(result.stdout);
+
+    const codes = report.diagnostics
+      .filter((d) => d.filename === "unused-import.ts")
+      .map((d) => d.code);
+
+    expect(codes).toContain("eslint(no-unused-vars)");
   });
 
   test.each(unchangedByFix)("leaves %s unchanged", (filename) => {
