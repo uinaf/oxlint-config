@@ -10,6 +10,8 @@ and adds:
   `no-module-mocking`, `no-runtime-typeof`, `no-shape-in-symbol-names`,
   `no-unknown-parameters`, `require-readable-spacing`,
   `require-safety-comment-for-type-assertion`.
+- `no-empty` with `allowEmptyCatch`, so an empty `catch {}` passes.
+- In the `/vite-plus` entries, `vite-plus/prefer-vite-plus-imports`.
 - In the `/effect` entries, the five `anti-slop-effect/*` rules.
 
 ## Install
