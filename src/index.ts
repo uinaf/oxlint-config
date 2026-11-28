@@ -1,5 +1,9 @@
+import { isDeepStrictEqual } from "node:util";
+
 import cloudflare from "@cloudflare/oxlint-config";
 import type { OxlintConfig } from "oxlint";
+
+type Rules = NonNullable<OxlintConfig["rules"]>;
 
 export const env = cloudflare.env;
 
@@ -21,6 +25,37 @@ export const ignorePatterns = [
 
 export const options = cloudflare.options ?? {};
 
+const rules: Rules = {
+  ...cloudflare.rules,
+  "no-empty": ["error", { allowEmptyCatch: true }],
+  "unicorn/catch-error-name": "off",
+  "uinaf/no-comments": "error",
+  "anti-slop/no-module-mocking": "error",
+  "anti-slop/no-runtime-typeof": "error",
+  "anti-slop/no-shape-in-symbol-names": "error",
+  "anti-slop/no-unknown-parameters": "error",
+  "anti-slop/require-readable-spacing": "error",
+  "anti-slop/require-safety-comment-for-type-assertion": "error",
+};
+
+const canonicalRuleName = (name: string) => name.replace(/^@typescript-eslint\//u, "typescript/");
+
+const rootSettings = new Map(
+  Object.entries(rules).map(([name, setting]) => [canonicalRuleName(name), setting]),
+);
+
+const withoutRootRestatements = (overrideRules: Rules): Rules =>
+  Object.fromEntries(
+    Object.entries(overrideRules).filter(
+      ([name, setting]) => !isDeepStrictEqual(rootSettings.get(canonicalRuleName(name)), setting),
+    ),
+  );
+
+const overrides = (cloudflare.overrides ?? []).map((override) => ({
+  ...override,
+  rules: withoutRootRestatements(override.rules ?? {}),
+}));
+
 const config: OxlintConfig = {
   ...cloudflare,
   ignorePatterns,
@@ -29,17 +64,8 @@ const config: OxlintConfig = {
     { name: "uinaf", specifier: import.meta.resolve("@uinaf/oxlint-plugin-no-comments") },
     { name: "anti-slop", specifier: import.meta.resolve("../dist/anti-slop.js") },
   ],
-  rules: {
-    ...cloudflare.rules,
-    "no-empty": ["error", { allowEmptyCatch: true }],
-    "uinaf/no-comments": "error",
-    "anti-slop/no-module-mocking": "error",
-    "anti-slop/no-runtime-typeof": "error",
-    "anti-slop/no-shape-in-symbol-names": "error",
-    "anti-slop/no-unknown-parameters": "error",
-    "anti-slop/require-readable-spacing": "error",
-    "anti-slop/require-safety-comment-for-type-assertion": "error",
-  },
+  overrides,
+  rules,
 };
 
 export default config;

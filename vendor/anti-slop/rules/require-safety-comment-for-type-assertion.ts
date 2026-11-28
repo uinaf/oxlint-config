@@ -84,7 +84,7 @@ export const requireSafetyCommentForTypeAssertionRule = defineRule({
     type: "problem",
     docs: {
       description:
-        "Require a nearby SAFETY comment for every TypeScript type assertion except const assertions.",
+        "Require a nearby SAFETY comment for every TypeScript type assertion except const assertions and widening to `unknown`.",
     },
     messages: {
       missingSafetyComment:
@@ -110,7 +110,7 @@ export const requireSafetyCommentForTypeAssertionRule = defineRule({
     const patterns = new Map<string, RegExp>();
 
     const checkAssertion = (node: TypeAssertion) => {
-      if (isConstAssertion(node)) return;
+      if (isConstAssertion(node) || node.typeAnnotation.type === "TSUnknownKeyword") return;
       const markers = configuredSafetyMarkers(context.options?.[0]);
       const patternKey = markers.join("\u0000");
       const pattern = patterns.get(patternKey) ?? markerPattern(markers);

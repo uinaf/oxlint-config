@@ -11,9 +11,10 @@ tracks the rollout.
 ## Invariants
 
 - `@cloudflare/oxlint-config` is pinned exactly. Renovate bumps it.
-- `vendor/anti-slop/` is an unmodified upstream copy. Update it from a newer
-  commit and its [`UPSTREAM.md`](vendor/anti-slop/UPSTREAM.md); never edit it
-  in place. Its licenses ship in `dist/licenses/`.
+- `vendor/anti-slop/` is an upstream copy plus the deviations its
+  [`UPSTREAM.md`](vendor/anti-slop/UPSTREAM.md) lists. Record each local
+  edit there; reapply them when copying a newer commit. Its licenses ship in
+  `dist/licenses/`.
 - Plugin specifiers use `import.meta.resolve("../dist/…")`, which resolves
   from `src/` and `dist/` alike. Keep both directories siblings.
 - `types/` holds the published declarations by hand. Change them with the

@@ -51,7 +51,7 @@
   },
   "dependencies": {
     "@cloudflare/oxlint-config": "0.2.0",
-    "@uinaf/oxlint-plugin-no-comments": "1.1.1"
+    "@uinaf/oxlint-plugin-no-comments": "1.1.2"
   },
   "devDependencies": {
     "@oxlint/plugins": "1.94.0",
