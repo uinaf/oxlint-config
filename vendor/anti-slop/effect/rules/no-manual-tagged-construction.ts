@@ -1,10 +1,25 @@
 import { defineRule } from "@oxlint/plugins";
+import type { ESTree } from "@oxlint/plugins";
 
 import {
 	isMatchPatternObject,
 	isStringLiteral,
 	propertyName,
 } from "../shared/tagged-values.ts";
+
+const isPlatformSystemErrorArgument = (node: ESTree.ObjectExpression): boolean => {
+	const call = node.parent;
+	return (
+		call?.type === "CallExpression" &&
+		call.arguments[0] === node &&
+		call.callee.type === "MemberExpression" &&
+		!call.callee.computed &&
+		call.callee.object.type === "Identifier" &&
+		call.callee.object.name === "PlatformError" &&
+		call.callee.property.type === "Identifier" &&
+		call.callee.property.name === "systemError"
+	);
+};
 
 export const noManualTaggedConstructionRule = defineRule({
 	meta: {
@@ -21,7 +36,7 @@ export const noManualTaggedConstructionRule = defineRule({
 	createOnce(context) {
 		return {
 			ObjectExpression(node) {
-				if (isMatchPatternObject(node)) return;
+				if (isMatchPatternObject(node) || isPlatformSystemErrorArgument(node)) return;
 				const tag = node.properties.find(
 					(property) =>
 						property.type === "Property" &&

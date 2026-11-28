@@ -54,10 +54,28 @@ describe.each(Object.entries(expected))("the %s entry under vp lint", (fixture, 
   });
 });
 
-test("the base entry allows an empty catch", () => {
-  const codes = lint("base")
-    .filter((d) => d.filename === "empty-catch.ts")
-    .map((d) => d.code);
+const clean = {
+  base: [
+    "catch-callback-unknown.ts",
+    "catch-shorthand-cause.ts",
+    "empty-catch.ts",
+    "widening-assertion.ts",
+  ],
+  "consumer-rules": ["floating-promise.ts"],
+  effect: [
+    "effect-catch-argument.ts",
+    "effect-map-callback.ts",
+    "platform-error.ts",
+    "service-use.ts",
+  ],
+};
 
-  expect(codes).toStrictEqual([]);
+describe.each(Object.entries(clean))("the %s fixture under vp lint", (fixture, files) => {
+  const diagnostics = lint(fixture);
+
+  test.each(files)("leaves %s clean", (filename) => {
+    const codes = diagnostics.filter((d) => d.filename === filename).map((d) => d.code);
+
+    expect(codes).toStrictEqual([]);
+  });
 });

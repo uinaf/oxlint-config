@@ -52,13 +52,22 @@ export default defineConfig({ extends: [uinaf], env, ignorePatterns, options });
 ### Effect
 
 Import `@uinaf/oxlint-config/effect` or `@uinaf/oxlint-config/effect/vite-plus`
-instead. It is the same config plus the Effect rules.
+instead. It is the same config plus the Effect rules, without
+`array-callback-return`, `unicorn/prefer-top-level-await` and
+`react/rules-of-hooks`, which misread Effect's `map`, `catch` and `use`.
 
 ## Adopt
 
 1. Extend the config with newly failing rules turned off, in one passing
    commit.
 2. Turn each rule back on in its own commit, with its fixes.
+
+Root `rules` lose to the base's file-scoped `overrides`. If a rule stays on
+after you turn it off at the root, turn it off in an `overrides` entry:
+
+```ts
+overrides: [{ files: ["**/*"], rules: { "typescript/only-throw-error": "off" } }],
+```
 
 ## License
 
