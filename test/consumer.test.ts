@@ -1,7 +1,9 @@
 import { spawnSync } from "node:child_process";
+import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { describe, expect, test } from "vite-plus/test";
+import { afterAll, describe, expect, test } from "vite-plus/test";
 
 interface Diagnostic {
   code: string;
@@ -78,5 +80,33 @@ describe.each(Object.entries(clean))("the %s fixture under vp lint", (fixture, f
     const codes = diagnostics.filter((d) => d.filename === filename).map((d) => d.code);
 
     expect(codes).toStrictEqual([]);
+  });
+});
+
+const unchangedByFix = [
+  "dom-append.ts",
+  "encoding.ts",
+  "object-shorthand.ts",
+  "prefer-at.ts",
+  "single-call.ts",
+  "type-specifier.ts",
+  "unused-import.ts",
+  "useless-spread.ts",
+];
+
+describe("vp lint --fix on the autofix fixture", () => {
+  const source = fileURLToPath(new URL("fixtures/autofix/", import.meta.url));
+  const target = mkdtempSync(fileURLToPath(new URL("fixtures/.autofix-", import.meta.url)));
+  cpSync(source, target, { recursive: true });
+  spawnSync(vp, ["lint", "--fix"], { cwd: target, encoding: "utf8" });
+
+  afterAll(() => {
+    rmSync(target, { force: true, recursive: true });
+  });
+
+  test.each(unchangedByFix)("leaves %s unchanged", (filename) => {
+    expect(readFileSync(join(target, filename), "utf8")).toBe(
+      readFileSync(join(source, filename), "utf8"),
+    );
   });
 });

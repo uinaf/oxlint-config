@@ -11,6 +11,13 @@ and adds:
   `no-unknown-parameters`, `require-readable-spacing`,
   `require-safety-comment-for-type-assertion`.
 - `no-empty` with `allowEmptyCatch`, so an empty `catch {}` passes.
+- `vp lint --fix` never changes runtime behavior. These rules are off
+  because their fix does: `unicorn/prefer-at`, `unicorn/prefer-dom-node-append`,
+  `unicorn/prefer-single-call`, `unicorn/no-useless-spread`,
+  `unicorn/text-encoding-identifier-case` and
+  `import/consistent-type-specifier-style`. `object-shorthand` checks
+  properties only. `no-unused-vars` offers removing an unused import as a
+  suggestion, because the import may run side effects.
 - In the `/vite-plus` entries, `vite-plus/prefer-vite-plus-imports`.
 - In the `/effect` entries, the five `anti-slop-effect/*` rules.
 
