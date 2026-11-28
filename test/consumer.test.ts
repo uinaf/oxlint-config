@@ -1,0 +1,53 @@
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+import { describe, expect, test } from "vite-plus/test";
+
+interface Diagnostic {
+  code: string;
+  filename: string;
+}
+
+const vp = fileURLToPath(new URL("../node_modules/.bin/vp", import.meta.url));
+
+function lint(fixture: string): Array<Diagnostic> {
+  const result = spawnSync(vp, ["lint", "-f", "json"], {
+    cwd: fileURLToPath(new URL(`fixtures/${fixture}/`, import.meta.url)),
+    encoding: "utf8",
+  });
+
+  const report: { diagnostics: Array<Diagnostic> } = JSON.parse(result.stdout);
+
+  return report.diagnostics;
+}
+
+const expected = {
+  base: {
+    "no-comments.ts": "uinaf(no-comments)",
+    "no-module-mocking.test.ts": "anti-slop(no-module-mocking)",
+    "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
+    "no-shape-in-symbol-names.ts": "anti-slop(no-shape-in-symbol-names)",
+    "no-unknown-parameters.ts": "anti-slop(no-unknown-parameters)",
+    "require-readable-spacing.ts": "anti-slop(require-readable-spacing)",
+    "require-safety-comment-for-type-assertion.ts":
+      "anti-slop(require-safety-comment-for-type-assertion)",
+    "type-aware.ts": "typescript(no-floating-promises)",
+  },
+  effect: {
+    "no-manual-effect-error-tag.ts": "anti-slop-effect(no-manual-effect-error-tag)",
+    "no-manual-tag-comparison.ts": "anti-slop-effect(no-manual-tag-comparison)",
+    "no-manual-tagged-construction.ts": "anti-slop-effect(no-manual-tagged-construction)",
+    "no-service-constructor-imports.ts": "anti-slop-effect(no-service-constructor-imports)",
+    "prefer-effect-match.ts": "anti-slop-effect(prefer-effect-match)",
+  },
+};
+
+describe.each(Object.entries(expected))("the %s entry under vp lint", (fixture, rules) => {
+  const diagnostics = lint(fixture);
+
+  test.each(Object.entries(rules))("flags %s with %s", (filename, code) => {
+    const codes = diagnostics.filter((d) => d.filename === filename).map((d) => d.code);
+
+    expect(codes).toContain(code);
+  });
+});

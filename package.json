@@ -1,0 +1,86 @@
+{
+  "name": "@uinaf/oxlint-config",
+  "version": "0.0.0-semantic-release",
+  "description": "Shared Oxlint config for uinaf: the Cloudflare base, no-comments, anti-slop rules, and an Effect entry",
+  "keywords": [
+    "config",
+    "oxlint",
+    "oxlint-config",
+    "vite-plus"
+  ],
+  "homepage": "https://github.com/uinaf/oxlint-config#readme",
+  "bugs": {
+    "url": "https://github.com/uinaf/oxlint-config/issues"
+  },
+  "license": "MIT",
+  "author": "undefined is not a function LLC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uinaf/oxlint-config.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./vite-plus": {
+      "types": "./dist/vite-plus.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./effect": {
+      "types": "./dist/effect.d.ts",
+      "default": "./dist/effect.js"
+    },
+    "./effect/vite-plus": {
+      "types": "./dist/effect-vite-plus.d.ts",
+      "default": "./dist/effect.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "verify": "vp run ready",
+    "verify:full": "vp run --no-cache ready",
+    "prepublishOnly": "pnpm run verify:full"
+  },
+  "dependencies": {
+    "@cloudflare/oxlint-config": "0.2.0",
+    "@uinaf/oxlint-plugin-no-comments": "1.1.0"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "1.94.0",
+    "@types/node": "^26.6.6",
+    "oxlint": "1.94.0",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "oxlint": ">=1.94.0",
+    "vite-plus": ">=1.7.0"
+  },
+  "peerDependenciesMeta": {
+    "oxlint": {
+      "optional": true
+    },
+    "vite-plus": {
+      "optional": true
+    }
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.11.0 || >=26.0.0",
+      "onFail": "error"
+    }
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "packageManager": "pnpm@12.23.0"
+}
