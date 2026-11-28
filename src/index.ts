@@ -51,10 +51,19 @@ const withoutRootRestatements = (overrideRules: Rules): Rules =>
     ),
   );
 
-const overrides = (cloudflare.overrides ?? []).map((override) => ({
-  ...override,
-  rules: withoutRootRestatements(override.rules ?? {}),
-}));
+const testFiles = [
+  "**/*.{test,spec,integration,e2e}.{js,jsx,ts,tsx,mjs,mts,cjs,cts}",
+  "**/__tests__/**",
+  "**/e2e/**",
+];
+
+const overrides: NonNullable<OxlintConfig["overrides"]> = [
+  ...(cloudflare.overrides ?? []).map((override) => ({
+    ...override,
+    rules: withoutRootRestatements(override.rules ?? {}),
+  })),
+  { files: testFiles, rules: { "react/rules-of-hooks": "off" } },
+];
 
 const config: OxlintConfig = {
   ...cloudflare,
