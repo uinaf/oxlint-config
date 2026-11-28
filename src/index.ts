@@ -27,7 +27,22 @@ export const options = cloudflare.options ?? {};
 
 const rules: Rules = {
   ...cloudflare.rules,
+  "import/consistent-type-specifier-style": "off",
   "no-empty": ["error", { allowEmptyCatch: true }],
+  "no-unused-vars": [
+    "error",
+    {
+      args: "none",
+      fix: { imports: "suggestion", variables: "off" },
+      varsIgnorePattern: "^_",
+    },
+  ],
+  "object-shorthand": ["error", "properties"],
+  "unicorn/no-useless-spread": "off",
+  "unicorn/prefer-at": "off",
+  "unicorn/prefer-dom-node-append": "off",
+  "unicorn/prefer-single-call": "off",
+  "unicorn/text-encoding-identifier-case": "off",
   "unicorn/catch-error-name": "off",
   "uinaf/no-comments": "error",
   "anti-slop/no-module-mocking": "error",
