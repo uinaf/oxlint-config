@@ -31,6 +31,7 @@ const config: OxlintConfig = {
   ],
   rules: {
     ...cloudflare.rules,
+    "no-empty": ["error", { allowEmptyCatch: true }],
     "uinaf/no-comments": "error",
     "anti-slop/no-module-mocking": "error",
     "anti-slop/no-runtime-typeof": "error",

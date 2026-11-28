@@ -27,6 +27,7 @@ const expected = {
     "no-module-mocking.test.ts": "anti-slop(no-module-mocking)",
     "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
     "no-shape-in-symbol-names.ts": "anti-slop(no-shape-in-symbol-names)",
+    "prefer-vite-plus-imports.ts": "vite-plus(prefer-vite-plus-imports)",
     "no-unknown-parameters.ts": "anti-slop(no-unknown-parameters)",
     "require-readable-spacing.ts": "anti-slop(require-readable-spacing)",
     "require-safety-comment-for-type-assertion.ts":
@@ -38,6 +39,7 @@ const expected = {
     "no-manual-tag-comparison.ts": "anti-slop-effect(no-manual-tag-comparison)",
     "no-manual-tagged-construction.ts": "anti-slop-effect(no-manual-tagged-construction)",
     "no-service-constructor-imports.ts": "anti-slop-effect(no-service-constructor-imports)",
+    "prefer-vite-plus-imports.ts": "vite-plus(prefer-vite-plus-imports)",
     "prefer-effect-match.ts": "anti-slop-effect(prefer-effect-match)",
   },
 };
@@ -50,4 +52,12 @@ describe.each(Object.entries(expected))("the %s entry under vp lint", (fixture, 
 
     expect(codes).toContain(code);
   });
+});
+
+test("the base entry allows an empty catch", () => {
+  const codes = lint("base")
+    .filter((d) => d.filename === "empty-catch.ts")
+    .map((d) => d.code);
+
+  expect(codes).toStrictEqual([]);
 });

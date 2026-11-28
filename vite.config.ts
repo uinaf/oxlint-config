@@ -66,6 +66,8 @@ export default defineConfig({
     entry: {
       index: "src/index.ts",
       effect: "src/effect.ts",
+      "vite-plus": "src/vite-plus.ts",
+      "effect-vite-plus": "src/effect-vite-plus.ts",
       "anti-slop": "vendor/anti-slop/index.ts",
       "anti-slop-effect": "vendor/anti-slop/effect/index.ts",
     },

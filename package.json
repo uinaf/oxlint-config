@@ -29,7 +29,7 @@
     },
     "./vite-plus": {
       "types": "./dist/vite-plus.d.ts",
-      "default": "./dist/index.js"
+      "default": "./dist/vite-plus.js"
     },
     "./effect": {
       "types": "./dist/effect.d.ts",
@@ -37,7 +37,7 @@
     },
     "./effect/vite-plus": {
       "types": "./dist/effect-vite-plus.d.ts",
-      "default": "./dist/effect.js"
+      "default": "./dist/effect-vite-plus.js"
     }
   },
   "publishConfig": {
@@ -51,7 +51,7 @@
   },
   "dependencies": {
     "@cloudflare/oxlint-config": "0.2.0",
-    "@uinaf/oxlint-plugin-no-comments": "1.1.0"
+    "@uinaf/oxlint-plugin-no-comments": "1.1.1"
   },
   "devDependencies": {
     "@oxlint/plugins": "1.94.0",
