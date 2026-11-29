@@ -2,7 +2,8 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plus: 1.8.0
 minimumReleaseAgeExclude:
-  - "@uinaf/oxlint-plugin-no-comments"
+  - "@putdotio/*"
+  - "@uinaf/*"
 overrides:
   vite@*: "catalog:"
 peerDependencyRules:
