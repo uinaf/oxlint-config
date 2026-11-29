@@ -61,6 +61,7 @@ const clean = {
     "catch-callback-unknown.ts",
     "catch-shorthand-cause.ts",
     "empty-catch.ts",
+    "e2e/empty-fixture-pattern.ts",
     "e2e/fixtures.ts",
     "widening-assertion.ts",
   ],

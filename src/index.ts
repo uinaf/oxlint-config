@@ -77,7 +77,7 @@ const overrides: NonNullable<OxlintConfig["overrides"]> = [
     ...override,
     rules: withoutRootRestatements(override.rules ?? {}),
   })),
-  { files: testFiles, rules: { "react/rules-of-hooks": "off" } },
+  { files: testFiles, rules: { "no-empty-pattern": "off", "react/rules-of-hooks": "off" } },
 ];
 
 const config: OxlintConfig = {
