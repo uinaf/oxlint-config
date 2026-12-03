@@ -10,6 +10,7 @@ and adds:
   `no-module-mocking`, `no-runtime-typeof`, `no-shape-in-symbol-names`,
   `no-unknown-parameters`, `require-readable-spacing`,
   `require-safety-comment-for-type-assertion`.
+- Oxlint's `correctness` category as errors. Cloudflare turns it off.
 - `no-empty` with `allowEmptyCatch`, so an empty `catch {}` passes.
 - `vp lint --fix` never changes runtime behavior. These rules are off
   because their fix does: `unicorn/prefer-at`, `unicorn/prefer-dom-node-append`,

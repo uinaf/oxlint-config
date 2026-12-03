@@ -82,6 +82,7 @@ const overrides: NonNullable<OxlintConfig["overrides"]> = [
 
 const config: OxlintConfig = {
   ...cloudflare,
+  categories: { ...cloudflare.categories, correctness: "error" },
   ignorePatterns,
   jsPlugins: [
     ...(cloudflare.jsPlugins ?? []),

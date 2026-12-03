@@ -25,6 +25,7 @@ function lint(fixture: string): Array<Diagnostic> {
 
 const expected = {
   base: {
+    "erasing-op.ts": "oxc(erasing-op)",
     "no-comments.ts": "uinaf(no-comments)",
     "no-module-mocking.test.ts": "anti-slop(no-module-mocking)",
     "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
