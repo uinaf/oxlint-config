@@ -1,4 +1,4 @@
-# @uinaf/oxlint-config
+# uinaf/oxlint-config
 
 The shared Oxlint config for uinaf TypeScript repositories. It extends
 [`@cloudflare/oxlint-config`](https://github.com/cloudflare/oxlint-config)
@@ -41,8 +41,9 @@ export default defineConfig({
 });
 ```
 
-Vite+ 1.8 takes `options` (type-aware linting) through `extends`. Add
-`options: { ...options, typeCheck: true }` to report TypeScript errors too.
+Vite+ 1.8 takes `options` (type-aware linting) through `extends`. To report
+TypeScript errors too, import `options` from `@uinaf/oxlint-config/vite-plus`
+and add `options: { ...options, typeCheck: true }`.
 
 ### Oxlint
 
