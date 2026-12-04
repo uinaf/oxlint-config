@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -121,4 +121,88 @@ describe("vp lint --fix on the autofix fixture", () => {
       readFileSync(join(source, filename), "utf8"),
     );
   });
+});
+
+interface PackageManifest {
+  dependencies: Record<string, string>;
+  exports: Record<string, { default: string; types: string }>;
+}
+
+function readPackageManifest(): PackageManifest {
+  const manifest: PackageManifest = JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  );
+
+  return manifest;
+}
+
+function declaredExports(source: string): Array<string> {
+  const names = new Set<string>();
+
+  if (/^export\s+default\b/mu.test(source)) {
+    names.add("default");
+  }
+
+  for (const match of source.matchAll(
+    /^export\s+declare\s+(?:const|let|var|function|class)\s+(\w+)/gmu,
+  )) {
+    const name = match[1];
+
+    if (name !== undefined) {
+      names.add(name);
+    }
+  }
+
+  for (const match of source.matchAll(/^export\s*\{([^}]+)\}/gmu)) {
+    const list = match[1] ?? "";
+
+    for (const item of list.split(",")) {
+      const trimmed = item.trim();
+
+      if (trimmed === "") {
+        continue;
+      }
+
+      const alias = trimmed.split(/\s+as\s+/u).at(-1);
+
+      if (alias !== undefined) {
+        names.add(alias);
+      }
+    }
+  }
+
+  return [...names].toSorted();
+}
+
+test("pins @cloudflare/oxlint-config to an exact version", () => {
+  const pkg = readPackageManifest();
+  const version = pkg.dependencies["@cloudflare/oxlint-config"];
+
+  expect(version).toMatch(/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/u);
+  expect(version).not.toMatch(/^[~^]/u);
+});
+
+describe("published type declarations match package.json exports and src/", () => {
+  const pkg = readPackageManifest();
+
+  test.each(Object.entries(pkg.exports))(
+    "%s declares the same exports as src/",
+    async (_subpath, entry) => {
+      const typesPath = new URL(`../${entry.types}`, import.meta.url);
+
+      const srcPath = new URL(
+        entry.default.replace(/^\.\/dist\/(.+)\.js$/u, "../src/$1.ts"),
+        import.meta.url,
+      );
+
+      expect(existsSync(typesPath)).toBe(true);
+
+      const srcModule: object = await import(srcPath.href);
+      const runtimeExports = Object.keys(srcModule).toSorted();
+      const typeExports = declaredExports(readFileSync(typesPath, "utf8"));
+
+      expect(runtimeExports).toStrictEqual(["default", "env", "ignorePatterns", "options"]);
+      expect(typeExports).toStrictEqual(runtimeExports);
+    },
+  );
 });
