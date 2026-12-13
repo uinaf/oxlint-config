@@ -1,25 +1,8 @@
+![oxlint-config — shared Oxlint rules for TypeScript projects.](https://uinaf.dev/og/banner/oxlint-config.png)
+
 # uinaf/oxlint-config
 
-The shared Oxlint config for uinaf TypeScript repositories. It extends
-[`@cloudflare/oxlint-config`](https://github.com/cloudflare/oxlint-config)
-and adds:
-
-- `uinaf/no-comments` from
-  [`@uinaf/oxlint-plugin-no-comments`](https://github.com/uinaf/oxlint-plugin-no-comments).
-- Six [anti-slop](https://github.com/dmmulroy/anti-slop) rules nkzw lacks:
-  `no-module-mocking`, `no-runtime-typeof`, `no-shape-in-symbol-names`,
-  `no-unknown-parameters`, `require-readable-spacing`,
-  `require-safety-comment-for-type-assertion`.
-- `no-empty` with `allowEmptyCatch`, so an empty `catch {}` passes.
-- `vp lint --fix` never changes runtime behavior. These rules are off
-  because their fix does: `unicorn/prefer-at`, `unicorn/prefer-dom-node-append`,
-  `unicorn/prefer-single-call`, `unicorn/no-useless-spread`,
-  `unicorn/text-encoding-identifier-case` and
-  `import/consistent-type-specifier-style`. `object-shorthand` checks
-  properties only. `no-unused-vars` offers removing an unused import as a
-  suggestion, because the import may run side effects.
-- In the `/vite-plus` entries, `vite-plus/prefer-vite-plus-imports`.
-- In the `/effect` entries, the five `anti-slop-effect/*` rules.
+Shared Oxlint configuration for uinaf TypeScript projects using Vite+ or standalone Oxlint.
 
 ## Install
 
@@ -64,6 +47,29 @@ instead. It is the same config plus the Effect rules, without
 `array-callback-return`, `unicorn/prefer-top-level-await` and
 `react/rules-of-hooks`, which misread Effect's `map`, `catch` and `use`.
 
+## Rules
+
+This config extends
+[`@cloudflare/oxlint-config`](https://github.com/cloudflare/oxlint-config)
+and adds:
+
+- `uinaf/no-comments` from
+  [`@uinaf/oxlint-plugin-no-comments`](https://github.com/uinaf/oxlint-plugin-no-comments).
+- Six [anti-slop](https://github.com/dmmulroy/anti-slop) rules nkzw lacks:
+  `no-module-mocking`, `no-runtime-typeof`, `no-shape-in-symbol-names`,
+  `no-unknown-parameters`, `require-readable-spacing`,
+  `require-safety-comment-for-type-assertion`.
+- `no-empty` with `allowEmptyCatch`, so an empty `catch {}` passes.
+- `vp lint --fix` never changes runtime behavior. These rules are off
+  because their fix does: `unicorn/prefer-at`, `unicorn/prefer-dom-node-append`,
+  `unicorn/prefer-single-call`, `unicorn/no-useless-spread`,
+  `unicorn/text-encoding-identifier-case` and
+  `import/consistent-type-specifier-style`. `object-shorthand` checks
+  properties only. `no-unused-vars` offers removing an unused import as a
+  suggestion, because the import may run side effects.
+- In the `/vite-plus` entries, `vite-plus/prefer-vite-plus-imports`.
+- In the `/effect` entries, the five `anti-slop-effect/*` rules.
+
 ## Adopt
 
 1. Extend the config with newly failing rules turned off, in one passing
@@ -79,5 +85,5 @@ overrides: [{ files: ["**/*"], rules: { "typescript/only-throw-error": "off" } }
 
 ## License
 
-MIT. The bundled anti-slop rules keep their MIT notices in
+[MIT](LICENSE). The bundled anti-slop rules keep their MIT notices in
 `dist/licenses/`.
