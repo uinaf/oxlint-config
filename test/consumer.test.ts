@@ -11,6 +11,7 @@ interface Diagnostic {
 }
 
 const vp = fileURLToPath(new URL("../node_modules/.bin/vp", import.meta.url));
+const oxlint = fileURLToPath(new URL("../node_modules/.bin/oxlint", import.meta.url));
 
 function lint(fixture: string): Array<Diagnostic> {
   const result = spawnSync(vp, ["lint", "-f", "json"], {
@@ -81,6 +82,30 @@ describe.each(Object.entries(clean))("the %s fixture under vp lint", (fixture, f
     const codes = diagnostics.filter((d) => d.filename === filename).map((d) => d.code);
 
     expect(codes).toStrictEqual([]);
+  });
+});
+
+const extendsOnly = [
+  { entry: "index", command: oxlint, args: [] },
+  { entry: "effect", command: oxlint, args: [] },
+  { entry: "vite-plus", command: vp, args: ["lint"] },
+  { entry: "effect-vite-plus", command: vp, args: ["lint"] },
+];
+
+describe("a consumer that sets extends only", () => {
+  test.each(extendsOnly)("fails on a type error with the $entry entry", (consumer) => {
+    const result = spawnSync(consumer.command, [...consumer.args, "-f", "json"], {
+      cwd: fileURLToPath(new URL(`fixtures/extends-only/${consumer.entry}/`, import.meta.url)),
+      encoding: "utf8",
+      env: { ...process.env, VP_VERSION: undefined },
+    });
+
+    const report: { diagnostics: Array<Diagnostic> } = JSON.parse(result.stdout);
+
+    expect(report.diagnostics.map((d) => `${d.filename} ${d.code}`)).toStrictEqual([
+      "type-error.ts typescript(TS2322)",
+    ]);
+    expect(result.status).toBe(1);
   });
 });
 

@@ -57,6 +57,7 @@
     "@oxlint/plugins": "1.97.0",
     "@types/node": "^26.6.6",
     "oxlint": "1.97.0",
+    "tsrs": "7.1.0-rc.1",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },

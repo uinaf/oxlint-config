@@ -14,7 +14,6 @@ const config: OxlintConfig = {
     ...base.rules,
     "array-callback-return": "off",
     "react/rules-of-hooks": "off",
-    "unicorn/prefer-top-level-await": "off",
     "anti-slop-effect/no-manual-effect-error-tag": "error",
     "anti-slop-effect/no-manual-tag-comparison": "error",
     "anti-slop-effect/no-manual-tagged-construction": "error",
