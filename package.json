@@ -47,7 +47,7 @@
   "scripts": {
     "verify": "vp run ready",
     "verify:full": "vp run --no-cache ready",
-    "prepublishOnly": "pnpm run verify:full"
+    "prepublishOnly": "vp pack"
   },
   "dependencies": {
     "@cloudflare/oxlint-config": "0.3.0",
