@@ -1,5 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>uinaf/.github:renovate-vite-plus"],
-  "platformAutomerge": true
+  "platformAutomerge": true,
+  "packageRules": [
+    {
+      "description": "Runtime dependency updates reach consumers only through a release, and deps commits never release",
+      "matchDepTypes": ["dependencies"],
+      "semanticCommitType": "fix"
+    }
+  ]
 }
