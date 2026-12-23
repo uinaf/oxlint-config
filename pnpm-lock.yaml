@@ -213,6 +213,9 @@ importers:
       oxlint:
         specifier: 1.97.0
         version: 1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2))
+      tsrs:
+        specifier: 7.1.0-rc.1
+        version: 7.1.0-rc.1
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)'

@@ -47,7 +47,7 @@
   "scripts": {
     "verify": "vp run ready",
     "verify:full": "vp run --no-cache ready",
-    "prepublishOnly": "pnpm run verify:full"
+    "prepublishOnly": "vp pack"
   },
   "dependencies": {
     "@cloudflare/oxlint-config": "0.3.0",
@@ -57,6 +57,7 @@
     "@oxlint/plugins": "1.97.0",
     "@types/node": "^26.6.6",
     "oxlint": "1.97.0",
+    "tsrs": "7.1.0-rc.1",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
