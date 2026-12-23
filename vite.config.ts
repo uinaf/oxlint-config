@@ -1,6 +1,6 @@
 import { defineConfig } from "vite-plus";
 
-import uinaf, { env, ignorePatterns, options } from "./src/index.ts";
+import uinaf, { env, ignorePatterns } from "./src/index.ts";
 
 const stableShell = {
   env: ["CI", "NODE_ENV"],
@@ -96,7 +96,6 @@ export default defineConfig({
     extends: [uinaf],
     env,
     ignorePatterns: [...ignorePatterns, ...ownIgnores],
-    options: { ...options, typeCheck: true },
   },
 
   staged: {

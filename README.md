@@ -10,8 +10,13 @@ Shared Oxlint configuration for uinaf TypeScript projects using Vite+ or standal
 pnpm add -D @uinaf/oxlint-config
 ```
 
-Oxlint reads `env`, `ignorePatterns` and `options` only from the root
-config, so spread the exported values next to `extends`.
+Oxlint reads `env` and `ignorePatterns` only from the root config, so set the
+exported values next to `extends`.
+
+`options` arrive through `extends`: type-aware rules, TypeScript errors and
+unused disable directives all fail the lint run. A root `options` block
+overrides single fields and inherits the rest. To check types elsewhere, set
+`options: { typeCheck: false }`.
 
 ### Vite+
 
@@ -24,28 +29,24 @@ export default defineConfig({
 });
 ```
 
-Vite+ 1.8 takes `options` (type-aware linting) through `extends`. To report
-TypeScript errors too, import `options` from `@uinaf/oxlint-config/vite-plus`
-and add `options: { ...options, typeCheck: true }`.
-
 ### Oxlint
 
 Install `oxlint` and `tsrs`, the type-aware backend, then write
 `oxlint.config.ts`:
 
 ```ts
-import uinaf, { env, ignorePatterns, options } from "@uinaf/oxlint-config";
+import uinaf, { env, ignorePatterns } from "@uinaf/oxlint-config";
 import { defineConfig } from "oxlint";
 
-export default defineConfig({ extends: [uinaf], env, ignorePatterns, options });
+export default defineConfig({ extends: [uinaf], env, ignorePatterns });
 ```
 
 ### Effect
 
 Import `@uinaf/oxlint-config/effect` or `@uinaf/oxlint-config/effect/vite-plus`
 instead. It is the same config plus the Effect rules, without
-`array-callback-return`, `unicorn/prefer-top-level-await` and
-`react/rules-of-hooks`, which misread Effect's `map`, `catch` and `use`.
+`array-callback-return` and `react/rules-of-hooks`, which misread Effect's
+`map` and `use`.
 
 ## Rules
 
