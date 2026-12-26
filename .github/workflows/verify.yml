@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: voidzero-dev/setup-vp@f73b5bad028718b08aaee25279c97aecd73644b3 # v1.23.2
         with:
           node-version-file: ".node-version"
@@ -27,7 +28,10 @@ jobs:
           run-install: |
             - args: ["--frozen-lockfile"]
       - run: vp pm audit -- --audit-level high
+      - run: node --test .github/plan.test.mjs
       - run: vp run --no-cache ready
+      - if: github.event_name == 'pull_request'
+        run: bash .github/pack.sh 0.0.0
 
       - name: Scan
         if: ${{ !cancelled() }}

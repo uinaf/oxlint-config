@@ -28,7 +28,10 @@ export default defineConfig({
         command: "vp fmt --check",
       },
       lint: {
-        cache: { ...stableShell, input: [...graphInputs, "dist/**", "src/**", "test/**/*.ts"] },
+        cache: {
+          ...stableShell,
+          input: [...graphInputs, ".github/*.mjs", "dist/**", "src/**", "test/**/*.ts"],
+        },
         command: "vp lint",
         dependsOn: ["pack"],
       },
