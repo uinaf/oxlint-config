@@ -27,6 +27,9 @@ function lint(fixture: string): Array<Diagnostic> {
 const expected = {
   base: {
     "catch-shorthand-cause.ts": "unicorn(catch-error-name)",
+    "duplicate-imports.ts": "import(no-duplicates)",
+    "empty-export.ts": "typescript(no-useless-empty-export)",
+    "promise-static.js": "promise(no-new-statics)",
     "no-comments.ts": "uinaf(no-comments)",
     "no-module-mocking.test.ts": "anti-slop(no-module-mocking)",
     "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
@@ -61,6 +64,7 @@ describe.each(Object.entries(expected))("the %s entry under vp lint", (fixture, 
 const clean = {
   base: [
     "catch-callback-unknown.ts",
+    "console.ts",
     "empty-catch.ts",
     "e2e/empty-fixture-pattern.ts",
     "e2e/fixtures.ts",

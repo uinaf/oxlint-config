@@ -50,7 +50,7 @@
     "prepublishOnly": "vp pack"
   },
   "dependencies": {
-    "@cloudflare/oxlint-config": "0.3.0",
+    "@cloudflare/oxlint-config": "0.4.0",
     "@uinaf/oxlint-plugin-no-comments": "1.2.2"
   },
   "devDependencies": {
