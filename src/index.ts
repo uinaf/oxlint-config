@@ -43,7 +43,6 @@ const rules: Rules = {
   "unicorn/prefer-dom-node-append": "off",
   "unicorn/prefer-single-call": "off",
   "unicorn/text-encoding-identifier-case": "off",
-  "unicorn/catch-error-name": "off",
   "uinaf/no-comments": "error",
   "anti-slop/no-module-mocking": "error",
   "anti-slop/no-runtime-typeof": "error",
