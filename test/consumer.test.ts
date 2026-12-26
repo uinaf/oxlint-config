@@ -26,6 +26,7 @@ function lint(fixture: string): Array<Diagnostic> {
 
 const expected = {
   base: {
+    "catch-shorthand-cause.ts": "unicorn(catch-error-name)",
     "no-comments.ts": "uinaf(no-comments)",
     "no-module-mocking.test.ts": "anti-slop(no-module-mocking)",
     "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
@@ -60,7 +61,6 @@ describe.each(Object.entries(expected))("the %s entry under vp lint", (fixture, 
 const clean = {
   base: [
     "catch-callback-unknown.ts",
-    "catch-shorthand-cause.ts",
     "empty-catch.ts",
     "e2e/empty-fixture-pattern.ts",
     "e2e/fixtures.ts",
@@ -69,6 +69,7 @@ const clean = {
   "consumer-rules": ["floating-promise.ts"],
   effect: [
     "effect-catch-argument.ts",
+    "effect-catch-cause.ts",
     "effect-map-callback.ts",
     "platform-error.ts",
     "service-use.ts",
@@ -129,7 +130,16 @@ describe("vp lint --fix on the autofix fixture", () => {
   });
 
   cpSync(source, target, { recursive: true });
+  const catchFixture = "catch-shorthand-cause.ts";
+  cpSync(join(source, "../base", catchFixture), join(target, catchFixture));
   const result = spawnSync(vp, ["lint", "--fix", "-f", "json"], { cwd: target, encoding: "utf8" });
+
+  test("renames the binding and preserves Error.cause", () => {
+    const fixed = readFileSync(join(target, catchFixture), "utf8");
+
+    expect(fixed).toContain("catch (error)");
+    expect(fixed).toContain('new Error("load failed", { cause: error })');
+  });
 
   test("lints the copy", () => {
     const report: { diagnostics: Array<Diagnostic> } = JSON.parse(result.stdout);

@@ -6,6 +6,9 @@ Shared Oxlint configuration for uinaf TypeScript projects using Vite+ or standal
 
 ## Install
 
+Use Vite+ 1.9.0 or later, or standalone Oxlint 1.95.0 or later.
+Older versions can drop `Error.cause` when renaming a catch binding.
+
 ```bash
 pnpm add -D @uinaf/oxlint-config
 ```
@@ -45,8 +48,8 @@ export default defineConfig({ extends: [uinaf], env, ignorePatterns });
 
 Import `@uinaf/oxlint-config/effect` or `@uinaf/oxlint-config/effect/vite-plus`
 instead. It is the same config plus the Effect rules, without
-`array-callback-return` and `react/rules-of-hooks`, which misread Effect's
-`map` and `use`.
+`array-callback-return`, `react/rules-of-hooks` and `unicorn/catch-error-name`.
+These entries allow `Effect.catch((cause) => …)` and leave catch bindings alone.
 
 ## Rules
 
@@ -61,6 +64,9 @@ and adds:
   `no-unknown-parameters`, `require-readable-spacing`,
   `require-safety-comment-for-type-assertion`.
 - `no-empty` with `allowEmptyCatch`, so an empty `catch {}` passes.
+- The base and `/vite-plus` entries require `error` for catch bindings.
+  When upgrading from v1, run `vp lint --fix` or `oxlint --fix` after upgrading
+  your linter. The fix expands `{ cause }` to `{ cause: error }`.
 - `vp lint --fix` never changes runtime behavior. These rules are off
   because their fix does: `unicorn/prefer-at`, `unicorn/prefer-dom-node-append`,
   `unicorn/prefer-single-call`, `unicorn/no-useless-spread`,
