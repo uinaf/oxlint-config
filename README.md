@@ -34,7 +34,7 @@ export default defineConfig({
 
 ### Oxlint
 
-Install `oxlint` and `tsrs`, the type-aware backend, then write
+Install `oxlint` and `tsrs@^7.1.0`, the type-aware backend, then write
 `oxlint.config.ts`:
 
 ```ts
@@ -50,6 +50,19 @@ Import `@uinaf/oxlint-config/effect` or `@uinaf/oxlint-config/effect/vite-plus`
 instead. It is the same config plus the Effect rules, without
 `array-callback-return`, `react/rules-of-hooks` and `unicorn/catch-error-name`.
 These entries allow `Effect.catch((cause) => …)` and leave catch bindings alone.
+
+## Upgrade from v2
+
+Cloudflare 0.4.0 allows console calls. Set `"no-console": "error"` in your
+root `rules` to keep the previous restriction.
+
+Three rules now report errors:
+
+- `import/no-duplicates`: combine imports from the same module. Different
+  query strings count as separate modules.
+- `promise/no-new-statics`: call `Promise.resolve(value)` without `new`.
+- `typescript/no-useless-empty-export`: remove `export {}` from files that
+  already have imports or exports.
 
 ## Rules
 
