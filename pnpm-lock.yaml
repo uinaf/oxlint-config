@@ -201,8 +201,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0(oxlint@1.99.0(vite-plus@1.12.0(@types/node@26.6.12)(@vitest/ui@5.1.2)))(tsrs@7.1.0)(vite-plus@1.12.0(@types/node@26.6.12)(@vitest/ui@5.1.2))
       '@uinaf/oxlint-plugin-no-comments':
-        specifier: 1.2.2
-        version: 1.2.2
+        specifier: 1.2.3
+        version: 1.2.3
     devDependencies:
       '@oxlint/plugins':
         specifier: 1.99.0
@@ -625,8 +625,8 @@ packages:
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
-  '@uinaf/oxlint-plugin-no-comments@1.2.2':
-    resolution: {integrity: sha512-S30qH9pjcgM5Nnsap8RcYv34w+6JoKR44cYftvxLq8iaJ7hmClTdmUQ89RpaFMSq6PkN8l2ArbGfMKkhcYtGCw==}
+  '@uinaf/oxlint-plugin-no-comments@1.2.3':
+    resolution: {integrity: sha512-dL6OueD4GGSqfDesm27B3HaIIRuI4Y/qtPrIcH2XZsCoZmF1puVrK5wcfx1qlr36OQWfRwClb0INX0qXRsGHzg==}
     engines: {node: '>=20.19.0'}
 
   '@vitest/browser-preview@5.1.2':
@@ -1388,7 +1388,7 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
-  '@uinaf/oxlint-plugin-no-comments@1.2.2': {}
+  '@uinaf/oxlint-plugin-no-comments@1.2.3': {}
 
   '@vitest/browser-preview@5.1.2(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12))(vitest@5.1.2)':
     dependencies:
