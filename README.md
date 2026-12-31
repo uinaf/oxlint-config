@@ -44,6 +44,9 @@ import { defineConfig } from "oxlint";
 export default defineConfig({ extends: [uinaf], env, ignorePatterns });
 ```
 
+Run `pnpm exec oxlint` from the project root. A `// TODO: refactor` comment
+in a linted TypeScript file should trigger a `uinaf(no-comments)` error.
+
 ### Effect
 
 Import `@uinaf/oxlint-config/effect` or `@uinaf/oxlint-config/effect/vite-plus`
