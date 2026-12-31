@@ -45,7 +45,7 @@ export default defineConfig({ extends: [uinaf], env, ignorePatterns });
 ```
 
 Run `pnpm exec oxlint` from the project root. A `// TODO: refactor` comment
-in a linted TypeScript file should trigger a `uinaf/no-comments` error.
+in a linted TypeScript file should trigger a `uinaf(no-comments)` error.
 
 ### Effect
 
