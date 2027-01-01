@@ -54,18 +54,22 @@ instead. It is the same config plus the Effect rules, without
 `array-callback-return`, `react/rules-of-hooks` and `unicorn/catch-error-name`.
 These entries allow `Effect.catch((cause) => …)` and leave catch bindings alone.
 
-## Upgrade from v2
+## Upgrade from v3
 
-Cloudflare 0.4.0 allows console calls. Set `"no-console": "error"` in your
-root `rules` to keep the previous restriction.
+Five rules are off by default:
 
-Three rules now report errors:
+- `anti-slop/no-runtime-typeof`
+- `anti-slop/no-unknown-parameters`
+- `anti-slop/require-safety-comment-for-type-assertion`
+- `quality/no-unsafe-dictionary-type`
+- `quality/no-unknown-returns`
 
-- `import/no-duplicates`: combine imports from the same module. Different
-  query strings count as separate modules.
-- `promise/no-new-statics`: call `Promise.resolve(value)` without `new`.
-- `typescript/no-useless-empty-export`: remove `export {}` from files that
-  already have imports or exports.
+Set any of them to `"error"` in your root `rules` to turn it back on.
+Because unused disable directives fail the run, delete `oxlint-disable`
+comments for these rules. Local `"off"` lines for them can go.
+
+`SAFETY:` comments still pass `uinaf/no-comments`, so keep them where
+`anti-slop/require-safety-comment-for-type-assertion` requires them.
 
 ## Rules
 
@@ -75,10 +79,13 @@ and adds:
 
 - `uinaf/no-comments` from
   [`@uinaf/oxlint-plugin-no-comments`](https://github.com/uinaf/oxlint-plugin-no-comments).
-- Six [anti-slop](https://github.com/dmmulroy/anti-slop) rules nkzw lacks:
-  `no-module-mocking`, `no-runtime-typeof`, `no-shape-in-symbol-names`,
-  `no-unknown-parameters`, `require-readable-spacing`,
-  `require-safety-comment-for-type-assertion`.
+- The [anti-slop](https://github.com/dmmulroy/anti-slop) plugin with
+  `no-module-mocking`, `no-shape-in-symbol-names` and
+  `require-readable-spacing` on by default.
+- `anti-slop/no-runtime-typeof`, `anti-slop/no-unknown-parameters`,
+  `anti-slop/require-safety-comment-for-type-assertion`,
+  `quality/no-unsafe-dictionary-type` and `quality/no-unknown-returns` off by
+  default. Set a rule to `"error"` in your root `rules` to enable it.
 - `no-empty` with `allowEmptyCatch`, so an empty `catch {}` passes.
 - The base and `/vite-plus` entries require `error` for catch bindings.
   When upgrading from v1, run `vp lint --fix` or `oxlint --fix` after upgrading
