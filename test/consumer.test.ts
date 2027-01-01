@@ -24,6 +24,15 @@ function lint(fixture: string): Array<Diagnostic> {
   return report.diagnostics;
 }
 
+const quietRules = {
+  "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
+  "no-unknown-parameters.ts": "anti-slop(no-unknown-parameters)",
+  "require-safety-comment-for-type-assertion.ts":
+    "anti-slop(require-safety-comment-for-type-assertion)",
+  "unsafe-dictionary.ts": "quality(no-unsafe-dictionary-type)",
+  "unknown-returns.ts": "quality(no-unknown-returns)",
+};
+
 const expected = {
   base: {
     "catch-shorthand-cause.ts": "unicorn(catch-error-name)",
@@ -32,13 +41,10 @@ const expected = {
     "promise-static.js": "promise(no-new-statics)",
     "no-comments.ts": "uinaf(no-comments)",
     "no-module-mocking.test.ts": "anti-slop(no-module-mocking)",
-    "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
     "no-shape-in-symbol-names.ts": "anti-slop(no-shape-in-symbol-names)",
     "prefer-vite-plus-imports.ts": "vite-plus(prefer-vite-plus-imports)",
-    "no-unknown-parameters.ts": "anti-slop(no-unknown-parameters)",
     "require-readable-spacing.ts": "anti-slop(require-readable-spacing)",
-    "require-safety-comment-for-type-assertion.ts":
-      "anti-slop(require-safety-comment-for-type-assertion)",
+    "require-safety-comment-for-type-assertion.ts": "typescript(no-unsafe-type-assertion)",
     "type-aware.ts": "typescript(no-floating-promises)",
   },
   effect: {
@@ -48,7 +54,10 @@ const expected = {
     "no-service-constructor-imports.ts": "anti-slop-effect(no-service-constructor-imports)",
     "prefer-vite-plus-imports.ts": "vite-plus(prefer-vite-plus-imports)",
     "prefer-effect-match.ts": "anti-slop-effect(prefer-effect-match)",
+    "require-safety-comment-for-type-assertion.ts": "typescript(no-unsafe-type-assertion)",
   },
+  "consumer-rules": quietRules,
+  "consumer-rules-effect": quietRules,
 };
 
 describe.each(Object.entries(expected))("the %s entry under vp lint", (fixture, rules) => {
@@ -71,6 +80,7 @@ const clean = {
     "widening-assertion.ts",
   ],
   "consumer-rules": ["floating-promise.ts"],
+  "consumer-rules-effect": ["floating-promise.ts"],
   effect: [
     "effect-catch-argument.ts",
     "effect-catch-cause.ts",
@@ -89,6 +99,24 @@ describe.each(Object.entries(clean))("the %s fixture under vp lint", (fixture, f
     expect(codes).toStrictEqual([]);
   });
 });
+
+const quietByDefault = {
+  base: quietRules,
+  effect: quietRules,
+};
+
+describe.each(Object.entries(quietByDefault))(
+  "the %s entry leaves the quiet rules off by default",
+  (fixture, rules) => {
+    const diagnostics = lint(fixture);
+
+    test.each(Object.entries(rules))("leaves %s without %s", (filename, code) => {
+      const codes = diagnostics.filter((d) => d.filename === filename).map((d) => d.code);
+
+      expect(codes).not.toContain(code);
+    });
+  },
+);
 
 const extendsOnly = [
   { entry: "index", command: oxlint, args: [] },

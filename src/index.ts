@@ -43,13 +43,15 @@ const rules: Rules = {
   "unicorn/prefer-dom-node-append": "off",
   "unicorn/prefer-single-call": "off",
   "unicorn/text-encoding-identifier-case": "off",
+  "quality/no-unknown-returns": "off",
+  "quality/no-unsafe-dictionary-type": "off",
   "uinaf/no-comments": "error",
   "anti-slop/no-module-mocking": "error",
-  "anti-slop/no-runtime-typeof": "error",
+  "anti-slop/no-runtime-typeof": "off",
   "anti-slop/no-shape-in-symbol-names": "error",
-  "anti-slop/no-unknown-parameters": "error",
+  "anti-slop/no-unknown-parameters": "off",
   "anti-slop/require-readable-spacing": "error",
-  "anti-slop/require-safety-comment-for-type-assertion": "error",
+  "anti-slop/require-safety-comment-for-type-assertion": "off",
 };
 
 const canonicalRuleName = (name: string) => name.replace(/^@typescript-eslint\//u, "typescript/");
