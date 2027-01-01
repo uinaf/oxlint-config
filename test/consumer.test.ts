@@ -24,6 +24,15 @@ function lint(fixture: string): Array<Diagnostic> {
   return report.diagnostics;
 }
 
+const quietRules = {
+  "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
+  "no-unknown-parameters.ts": "anti-slop(no-unknown-parameters)",
+  "require-safety-comment-for-type-assertion.ts":
+    "anti-slop(require-safety-comment-for-type-assertion)",
+  "unsafe-dictionary.ts": "quality(no-unsafe-dictionary-type)",
+  "unknown-returns.ts": "quality(no-unknown-returns)",
+};
+
 const expected = {
   base: {
     "catch-shorthand-cause.ts": "unicorn(catch-error-name)",
@@ -47,22 +56,8 @@ const expected = {
     "prefer-effect-match.ts": "anti-slop-effect(prefer-effect-match)",
     "require-safety-comment-for-type-assertion.ts": "typescript(no-unsafe-type-assertion)",
   },
-  "consumer-rules": {
-    "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
-    "no-unknown-parameters.ts": "anti-slop(no-unknown-parameters)",
-    "require-safety-comment-for-type-assertion.ts":
-      "anti-slop(require-safety-comment-for-type-assertion)",
-    "unsafe-dictionary.ts": "quality(no-unsafe-dictionary-type)",
-    "unknown-returns.ts": "quality(no-unknown-returns)",
-  },
-  "consumer-rules-effect": {
-    "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
-    "no-unknown-parameters.ts": "anti-slop(no-unknown-parameters)",
-    "require-safety-comment-for-type-assertion.ts":
-      "anti-slop(require-safety-comment-for-type-assertion)",
-    "unsafe-dictionary.ts": "quality(no-unsafe-dictionary-type)",
-    "unknown-returns.ts": "quality(no-unknown-returns)",
-  },
+  "consumer-rules": quietRules,
+  "consumer-rules-effect": quietRules,
 };
 
 describe.each(Object.entries(expected))("the %s entry under vp lint", (fixture, rules) => {
@@ -82,9 +77,6 @@ const clean = {
     "empty-catch.ts",
     "e2e/empty-fixture-pattern.ts",
     "e2e/fixtures.ts",
-    "no-runtime-typeof.ts",
-    "unsafe-dictionary.ts",
-    "unknown-returns.ts",
     "widening-assertion.ts",
   ],
   "consumer-rules": ["floating-promise.ts"],
@@ -93,11 +85,8 @@ const clean = {
     "effect-catch-argument.ts",
     "effect-catch-cause.ts",
     "effect-map-callback.ts",
-    "no-runtime-typeof.ts",
     "platform-error.ts",
     "service-use.ts",
-    "unsafe-dictionary.ts",
-    "unknown-returns.ts",
   ],
 };
 
@@ -112,22 +101,8 @@ describe.each(Object.entries(clean))("the %s fixture under vp lint", (fixture, f
 });
 
 const quietByDefault = {
-  base: {
-    "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
-    "no-unknown-parameters.ts": "anti-slop(no-unknown-parameters)",
-    "require-safety-comment-for-type-assertion.ts":
-      "anti-slop(require-safety-comment-for-type-assertion)",
-    "unsafe-dictionary.ts": "quality(no-unsafe-dictionary-type)",
-    "unknown-returns.ts": "quality(no-unknown-returns)",
-  },
-  effect: {
-    "no-runtime-typeof.ts": "anti-slop(no-runtime-typeof)",
-    "no-unknown-parameters.ts": "anti-slop(no-unknown-parameters)",
-    "require-safety-comment-for-type-assertion.ts":
-      "anti-slop(require-safety-comment-for-type-assertion)",
-    "unsafe-dictionary.ts": "quality(no-unsafe-dictionary-type)",
-    "unknown-returns.ts": "quality(no-unknown-returns)",
-  },
+  base: quietRules,
+  effect: quietRules,
 };
 
 describe.each(Object.entries(quietByDefault))(
