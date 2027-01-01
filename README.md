@@ -34,8 +34,8 @@ export default defineConfig({
 
 ### Oxlint
 
-Install `oxlint` and `tsrs@^7.1.0`, the type-aware backend, then write
-`oxlint.config.ts`:
+Install `oxlint` and `tsrs`, the type-aware backend (the version this repository
+tests is pinned in [package.json](package.json)), then write `oxlint.config.ts`:
 
 ```ts
 import uinaf, { env, ignorePatterns } from "@uinaf/oxlint-config";
