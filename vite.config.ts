@@ -2,58 +2,15 @@ import { defineConfig } from "vite-plus";
 
 import uinaf, { env, ignorePatterns } from "./src/index.ts";
 
-const stableShell = {
-  env: ["CI", "NODE_ENV"],
-  untrackedEnv: ["INIT_CWD", "SHLVL"],
-};
-
-const graphInputs = [
-  ".node-version",
-  "package.json",
-  "pnpm-lock.yaml",
-  "tsconfig.json",
-  "vite.config.ts",
-];
-
 const ownIgnores = ["dist/**", "test/fixtures/**", "vendor/**"];
 
 export default defineConfig({
   run: {
     tasks: {
-      format: {
-        cache: {
-          ...stableShell,
-          input: [...graphInputs, ".github/**", "src/**", "test/**", "types/**", "*.md", "*.json"],
-        },
-        command: "vp fmt --check",
-      },
-      lint: {
-        cache: { ...stableShell, input: [...graphInputs, "dist/**", "src/**", "test/**/*.ts"] },
-        command: "vp lint",
-        dependsOn: ["pack"],
-      },
-      pack: {
-        cache: {
-          ...stableShell,
-          input: [...graphInputs, "src/**", "types/**", "vendor/**"],
-          output: ["dist/**"],
-        },
-        command: "vp pack",
-      },
-      test: {
-        cache: {
-          ...stableShell,
-          input: [...graphInputs, "dist/**", "src/**", "test/**"],
-          output: [],
-        },
-        command: "vp test run",
-        dependsOn: ["pack"],
-      },
-      ready: {
-        cache: false,
-        command: 'node -e ""',
-        dependsOn: ["format", "lint", "test"],
-      },
+      build: "vp pack",
+      check: { command: "vp check", dependsOn: ["build"] },
+      test: { command: "vp test run", dependsOn: ["build"] },
+      ready: { command: [], dependsOn: ["check", "test"] },
     },
   },
 
