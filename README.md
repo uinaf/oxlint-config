@@ -1,4 +1,4 @@
-![oxlint-config — shared Oxlint rules for TypeScript projects.](https://uinaf.dev/og/banner/oxlint-config.png)
+![oxlint-config — shared Oxlint rules for TypeScript projects.](assets/banner.webp)
 
 # uinaf/oxlint-config
 
