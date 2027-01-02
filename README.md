@@ -34,8 +34,8 @@ export default defineConfig({
 
 ### Oxlint
 
-Install `oxlint` and `tsrs`, the type-aware backend (the version this repository
-tests is pinned in [package.json](package.json)), then write `oxlint.config.ts`:
+Install `oxlint` and `tsrs`, the type-aware backend (see the [tested versions](https://github.com/uinaf/oxlint-config/blob/main/package.json)).
+Create `oxlint.config.ts`:
 
 ```ts
 import uinaf, { env, ignorePatterns } from "@uinaf/oxlint-config";
@@ -50,7 +50,7 @@ in a linted TypeScript file should trigger a `uinaf(no-comments)` error.
 ### Effect
 
 Import `@uinaf/oxlint-config/effect` or `@uinaf/oxlint-config/effect/vite-plus`
-instead. It is the same config plus the Effect rules, without
+instead. Both add five `anti-slop-effect/*` rules and disable
 `array-callback-return`, `react/rules-of-hooks` and `unicorn/catch-error-name`.
 These entries allow `Effect.catch((cause) => …)` and leave catch bindings alone.
 
@@ -64,9 +64,8 @@ Five rules are off by default:
 - `quality/no-unsafe-dictionary-type`
 - `quality/no-unknown-returns`
 
-Set any of them to `"error"` in your root `rules` to turn it back on.
-Because unused disable directives fail the run, delete `oxlint-disable`
-comments for these rules. Local `"off"` lines for them can go.
+Remove redundant `"off"` entries and unused `oxlint-disable` directives.
+To keep enforcing a rule, set it to `"error"` in your root `rules`.
 
 `SAFETY:` comments still pass `uinaf/no-comments`, so keep them where
 `anti-slop/require-safety-comment-for-type-assertion` requires them.
@@ -82,23 +81,20 @@ and adds:
 - The [anti-slop](https://github.com/dmmulroy/anti-slop) plugin with
   `no-module-mocking`, `no-shape-in-symbol-names` and
   `require-readable-spacing` on by default.
-- `anti-slop/no-runtime-typeof`, `anti-slop/no-unknown-parameters`,
-  `anti-slop/require-safety-comment-for-type-assertion`,
-  `quality/no-unsafe-dictionary-type` and `quality/no-unknown-returns` off by
-  default. Set a rule to `"error"` in your root `rules` to enable it.
+- [Five rules off by default](https://github.com/uinaf/oxlint-config#upgrade-from-v3).
 - `no-empty` with `allowEmptyCatch`, so an empty `catch {}` passes.
 - The base and `/vite-plus` entries require `error` for catch bindings.
   When upgrading from v1, run `vp lint --fix` or `oxlint --fix` after upgrading
   your linter. The fix expands `{ cause }` to `{ cause: error }`.
-- `vp lint --fix` never changes runtime behavior. These rules are off
-  because their fix does: `unicorn/prefer-at`, `unicorn/prefer-dom-node-append`,
+- To avoid fixes that can change runtime behavior, the config disables
+  `unicorn/prefer-at`, `unicorn/prefer-dom-node-append`,
   `unicorn/prefer-single-call`, `unicorn/no-useless-spread`,
   `unicorn/text-encoding-identifier-case` and
   `import/consistent-type-specifier-style`. `object-shorthand` checks
   properties only. `no-unused-vars` offers removing an unused import as a
   suggestion, because the import may run side effects.
 - In the `/vite-plus` entries, `vite-plus/prefer-vite-plus-imports`.
-- In the `/effect` entries, the five `anti-slop-effect/*` rules.
+- [Effect rules and exceptions](https://github.com/uinaf/oxlint-config#effect) in the `/effect` entries.
 
 ## Adopt
 
@@ -115,5 +111,5 @@ overrides: [{ files: ["**/*"], rules: { "typescript/only-throw-error": "off" } }
 
 ## License
 
-[MIT](LICENSE). The bundled anti-slop rules keep their MIT notices in
+[MIT](https://github.com/uinaf/oxlint-config/blob/main/LICENSE). The bundled anti-slop rules keep their MIT notices in
 `dist/licenses/`.
