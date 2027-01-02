@@ -64,7 +64,8 @@ Five rules are off by default:
 - `quality/no-unsafe-dictionary-type`
 - `quality/no-unknown-returns`
 
-Remove redundant `"off"` entries and unused `oxlint-disable` directives.
+Unused disable directives fail the run, so delete `oxlint-disable` comments
+for the rules you leave off. Local `"off"` lines for these rules can go.
 To keep enforcing a rule, set it to `"error"` in your root `rules`.
 
 `SAFETY:` comments still pass `uinaf/no-comments`, so keep them where
@@ -86,13 +87,14 @@ and adds:
 - The base and `/vite-plus` entries require `error` for catch bindings.
   When upgrading from v1, run `vp lint --fix` or `oxlint --fix` after upgrading
   your linter. The fix expands `{ cause }` to `{ cause: error }`.
-- To avoid fixes that can change runtime behavior, the config disables
+- Some fixes can change runtime behavior, so the config disables
   `unicorn/prefer-at`, `unicorn/prefer-dom-node-append`,
   `unicorn/prefer-single-call`, `unicorn/no-useless-spread`,
   `unicorn/text-encoding-identifier-case` and
   `import/consistent-type-specifier-style`. `object-shorthand` checks
   properties only. `no-unused-vars` offers removing an unused import as a
   suggestion, because the import may run side effects.
+  Other fixes still can, so review what `--fix` changed.
 - In the `/vite-plus` entries, `vite-plus/prefer-vite-plus-imports`.
 - [Effect rules and exceptions](https://github.com/uinaf/oxlint-config#effect) in the `/effect` entries.
 

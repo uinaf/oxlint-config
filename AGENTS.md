@@ -1,5 +1,6 @@
 # AGENTS.md
 
+This config layers no-comments and the anti-slop rules nkzw lacks on `@cloudflare/oxlint-config`.
 Keep repo-specific overrides in the consumer. Send upstream rules to
 Cloudflare, nkzw or anti-slop. The [README](README.md) is the consumer contract.
 
