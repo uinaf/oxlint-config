@@ -1,5 +1,6 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,6 +11,7 @@ interface Diagnostic {
   filename: string;
 }
 
+const root = fileURLToPath(new URL("..", import.meta.url));
 const vp = fileURLToPath(new URL("../node_modules/.bin/vp", import.meta.url));
 const oxlint = fileURLToPath(new URL("../node_modules/.bin/oxlint", import.meta.url));
 
@@ -247,6 +249,39 @@ test("pins @cloudflare/oxlint-config to an exact version", () => {
 
   expect(version).toMatch(/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/u);
   expect(version).not.toMatch(/^[~^]/u);
+});
+
+test("the npm archive ships the README banner it references", () => {
+  const temp = mkdtempSync(join(tmpdir(), "oxlint-config-archive-"));
+
+  try {
+    const packed = spawnSync("npm", ["pack", "--ignore-scripts", "--pack-destination", temp], {
+      cwd: root,
+      encoding: "utf8",
+    });
+
+    expect(packed.status, packed.stderr).toBe(0);
+
+    const archive = readdirSync(temp).find((file) => file.endsWith(".tgz"));
+
+    expect(archive).toBeDefined();
+
+    const tarball = join(temp, archive ?? "");
+    const readme = spawnSync("tar", ["-xOf", tarball, "package/README.md"], { encoding: "utf8" });
+
+    expect(readme.status, readme.stderr).toBe(0);
+
+    const banner = /^!\[[^\]]*\]\(([^)]+)\)/mu.exec(readme.stdout)?.[1];
+
+    expect(banner).toBe("assets/banner.webp");
+
+    const image = spawnSync("tar", ["-xOf", tarball, `package/${banner}`]);
+
+    expect(image.status, image.stderr.toString()).toBe(0);
+    expect(image.stdout.length).toBeGreaterThan(0);
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
 });
 
 describe("published type declarations match package.json exports and src/", () => {
